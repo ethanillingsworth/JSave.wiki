@@ -26,7 +26,7 @@ data = {
 
 file = JFile("save.json")
 
-# save data as JSON to file save.json
+# Save data as JSON to file save.json
 file.save(data, 4)
 ```
 
@@ -81,6 +81,53 @@ print(file.read(keys=["Hello", "Guy"], safe_mode=False))
 # {"Hello": "World"}
 ```
 
+
+## read_bytes
+
+Read data from file as bytes
+
+Returns:
+    
+`bytes from file`
+
+Example
+```py
+from jsave import JFile
+
+file = JFile("sample.json")
+
+b = file.read_bytes()
+
+# Print out the bytes from sample.json instead of a string
+print(b)
+```
+
+## save_bytes
+Write data to file as bytes
+
+Args:
+    data (bytes)
+
+```py
+from jsave import JFile
+
+file = JFile("sample.json")
+
+# Example dictionary
+data = {
+    "name": "Alice",
+    "age": 30,
+    "city": "New York",
+    "hobbies": ["reading", "cycling", "hiking"]
+}
+ww
+# Convert dictionary to JSON string and then to bytes
+json_bytes = json.dumps(data).encode("utf-8")
+
+# Save bytes
+file.save_bytes(json_bytes)
+```
+        
 ## delete
 Delete a file at the specified filepath.
 
@@ -115,3 +162,149 @@ print(file.read())
 
 ```
 
+## encyrpt
+
+Encyrpt the current file
+
+```py
+from jsave import JFile
+
+file = JFile("example.json")
+
+# This will generate a .key file which will be used to decrpyt if needed
+file.encrpyt()
+```
+
+## decyrpt
+
+Decyrpt the current file
+
+Returns:
+
+`JData decrpyted from file`
+
+```py
+from jsave import JFile
+
+# Encrypted file
+f = JFile("save.json")
+
+# Data from file
+print(f.decrypt())
+
+# Data also gets saved to the file so it can be retrived with .read
+print(f.read())
+
+```
+
+## combine 
+Combine JSON files into 1 file.
+
+Args:
+`files (JFileList)`
+
+Lets begin with 2 sample json files
+
+1.json
+```json
+{
+  "user": {
+    "id": 1,
+    "name": "Alice",
+    "email": "alice@example.com",
+    "age": 28,
+    "preferences": {
+      "theme": "dark",
+      "notifications": true
+    }
+  }
+}
+
+```
+
+2.json
+```json
+{
+  "order": {
+    "orderId": 101,
+    "userId": 1,
+    "items": [
+      {
+        "productId": 501,
+        "name": "Laptop",
+        "quantity": 1,
+        "price": 1200.99
+      },
+      {
+        "productId": 502,
+        "name": "Mouse",
+        "quantity": 2,
+        "price": 25.50
+      }
+    ],
+    "total": 1251.99
+  }
+}
+```
+
+
+```py
+from jsave import JFile
+
+# File will be created if it dosent exist
+combined_file = JFile("combine.json")
+
+
+combined_file.combine([JFile("1.json"), JFile("2.json")])
+```
+
+combine.json
+```json
+{
+  "user": {
+    "id": 1,
+    "name": "Alice",
+    "email": "alice@example.com",
+    "age": 28,
+    "preferences": {
+      "theme": "dark",
+      "notifications": true
+    }
+  },
+  "order": {
+    "orderId": 101,
+    "userId": 1,
+    "items": [
+      {
+        "productId": 501,
+        "name": "Laptop",
+        "quantity": 1,
+        "price": 1200.99
+      },
+      {
+        "productId": 502,
+        "name": "Mouse",
+        "quantity": 2,
+        "price": 25.50
+      }
+    ],
+    "total": 1251.99
+  }
+}
+```
+
+## combine_paths
+Combine JSON paths into 1 file.
+
+Args:
+`paths (StringList)`
+
+This works very exactly like [combine](#combine), check that out to see 1.json, 2.json and combine.json contents.
+```py
+from jsave import JFile
+
+# File will be created if it dosent exist
+combined_file = JFile("combine.json")
+
+combined_file.combine_paths(["1.json", "2.json"])
+```

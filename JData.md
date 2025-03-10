@@ -6,15 +6,15 @@ Args:
 ```py
 from jsave import JData, JFile
 
-# from string
+# From string
 stringdata = '{"Im some": "Json Data"}'
 jdata = JData(stringdata)
 
-# from read
+# From read
 file = JFile("save.json")
 jdata = file.read()
 
-# from dict
+# From dict
 somedata = {
     "Hello": "World"
 }
@@ -26,27 +26,27 @@ jdata = JData(somedata)
 Returns JData with formating
 
 Args:
-    indent (int) = 4
+`indent (int) = 4`
 
 Returns:
-    JData as str with formmating
+`JData as str with formmating`
 
 ```py
 from jsave import JData
 
-# from dict
+# From dict
 somedata = {"Hello": "World"}
 
 jdata = JData(somedata)
 
 print(jdata.prettify())
-#output:
+#Output:
 #{
 #    "Hello": "World"
 #}
 
 print(jdata.prettify(indent=2))
-#output:
+#Output:
 #{
 #  "Hello": "World"
 #} 
@@ -56,14 +56,14 @@ print(jdata.prettify(indent=2))
 The set_value method works in a similar way to setting keys for dicts with some added comfort featues
 
 Args:
-    key (str)
-    value (object)
+`key (str)`
+`value (object)`
 
 Set a single value
 ```py
 from jsave import JData
 
-# from dict
+# From dict
 somedata = {"Hello": "World"}
 
 jdata = JData(somedata)
@@ -79,7 +79,7 @@ Set a nested value
 ```py
 from jsave import JData
 
-# from dict
+# From dict
 somedata = {
     "Hello": {
         "World": 10
@@ -98,7 +98,7 @@ Set a value that dosent exist
 ```py
 from jsave import JData
 
-# from dict
+# From dict
 somedata = {}
 
 jdata = JData(somedata)
@@ -113,15 +113,15 @@ print(jdata)
 The get_value method works in a similar way to getting keys from a dict
 
 Args:
-    key (str)
+`key (str)`
 
 Returns:
-    Value at key
+`Value at key`
 
 ```py
 from jsave import JData
 
-# from dict
+# From dict
 somedata = {
     "Hello": {
         "World": 10
@@ -132,4 +132,50 @@ jdata = JData(somedata)
 
 print(jdata.get_value("Hello/World"))
 # 10
+```
+
+## keys
+Returns:
+`Keys from data`
+
+Example
+```py
+from jsave import JData
+
+# From dict
+somedata = {
+    "Hello": {
+        "World": 10
+    },
+    "World2": 22
+}
+
+for key in somedata.keys():
+    print(key)
+
+# Hello World2
+
+```
+
+## values
+Returns:
+`Values from data`
+
+Example
+```py
+from jsave import JData
+
+# From dict
+somedata = {
+    "Hello": {
+        "World": 10
+    },
+    "World2": 22
+}
+
+for val in somedata.values():
+    print(val)
+
+# {"World": 10} 22
+
 ```
