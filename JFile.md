@@ -4,7 +4,7 @@ Args:
 
 `filepath (string)`
 
-## Save
+## save
 Saves a python dict to filepath as JSON data
 
 Args:
@@ -30,7 +30,7 @@ file = JFile("save.json")
 file.save(data, 4)
 ```
 
-## Read
+## read
 Reads a JSON file.
 
 Args:
@@ -81,7 +81,7 @@ print(file.read(keys=["Hello", "Guy"], safe_mode=False))
 # {"Hello": "World"}
 ```
 
-## Delete
+## delete
 Delete a file at the specified filepath.
 
 ```py
@@ -93,7 +93,7 @@ file.delete()
 # file is deleted
 ```
 
-## Update
+## update
 
 Update value at key for specified filepath.
 
