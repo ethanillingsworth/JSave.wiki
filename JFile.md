@@ -106,7 +106,7 @@ print(b)
 Write data to file as bytes
 
 Args:
-    data (bytes)
+`data (bytes)`
 
 ```py
 from jsave import JFile
@@ -201,6 +201,7 @@ print(f.read())
 Combine JSON files into 1 file.
 
 Args:
+
 `files (JFileList)`
 
 Lets begin with 2 sample json files
@@ -297,6 +298,7 @@ combine.json
 Combine JSON paths into 1 file.
 
 Args:
+
 `paths (StringList)`
 
 This works very exactly like [combine](#combine), check that out to see 1.json, 2.json and combine.json contents.
