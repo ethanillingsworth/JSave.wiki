@@ -4,6 +4,21 @@ Args:
 
 `filepath (string)`
 
+## create
+Creates a blank file
+
+```py
+from jsave import JFile
+
+file = JFile("test.json")
+
+file.create()
+
+print(file.read())
+# {}
+
+```
+
 ## save
 Saves a python dict to filepath as JSON data
 
