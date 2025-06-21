@@ -5,16 +5,28 @@ To get started with the JSave command utility you'll need to install jsave from 
 pip install jsave
 ```
 
-Then you can use any of the following modules by replacing the * with the name of module. You can find all modules [here](#modules)
+Utilize any of the commands within a module as such. You can find all modules [here](#modules)
 ```
-python -m jsave.cmd.*
+python -m jsave.cmd.MODULE_NAME.COMMAND_NAME
+```
+
+Example:
+```
+python -m jsave.cmd.pickle.read test.dat
+```
+
+Output:
+```
+This is a test message read from a pickled file!
 ```
 
 ## Modules
 
-### save
+### json
+
+#### save
 ```
-python -m jsave.cmd.save
+python -m jsave.cmd.json.save
 ```
 
 ```
@@ -34,9 +46,9 @@ options:
   --indent INDENT       indent to format the file with
 ```
 
-### read
+#### read
 ```
-python -m jsave.cmd.read
+python -m jsave.cmd.json.read
 ```
 
 ```
@@ -52,9 +64,9 @@ options:
   --indent INDENT  indent to format the data with, use -1 for no formatting
 ```
 
-### update
+#### update
 ```
-python -m jsave.cmd.update
+python -m jsave.cmd.json.update
 ```
 
 ```
@@ -68,5 +80,42 @@ positional arguments:
   value       value to put at key path
 
 options:
+  -h, --help  show this help message and exit
+```
+
+### pickle
+
+#### read
+```
+python -m jsave.cmd.pickle.read
+```
+
+```
+usage: read.py [-h] file
+
+read data from a file
+
+positional arguments:
+  file        filename read the data from
+
+optional arguments:
+  -h, --help  show this help message and exit
+```
+
+#### save
+```
+python -m jsave.cmd.pickle.save
+```
+
+```
+usage: save.py [-h] file data
+
+pickle data into a file
+
+positional arguments:
+  file        filename save the data to
+  data        data to write to file
+
+optional arguments:
   -h, --help  show this help message and exit
 ```
