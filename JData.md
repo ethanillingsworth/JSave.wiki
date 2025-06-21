@@ -2,7 +2,7 @@ JData contains a variety of methods to use on JSON Data
 
 Args:
 
-`data (str || dict)`
+`data: str or list or dict`
 
 ```py
 from jsave import JData, JFile
@@ -28,7 +28,7 @@ Returns JData with formating
 
 Args:
 
-`indent (int) = 4`
+`indent: int = 4`
 
 Returns:
 
@@ -60,9 +60,13 @@ The set_value method works in a similar way to setting keys for dicts with some 
 
 Args:
 
-`key (str)`
+`key: str or int`
 
-`value (object)`
+`value: object`
+
+Returns:
+
+`Previous JData modified`
 
 Set a single value
 ```py
@@ -119,7 +123,7 @@ The get_value method works in a similar way to getting keys from a dict
 
 Args:
 
-`key (str)`
+`key: str`
 
 Returns:
 

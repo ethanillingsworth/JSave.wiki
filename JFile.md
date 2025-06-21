@@ -2,7 +2,7 @@ The JFile class is what it sounds like, providing all the neccessary methods to 
 
 Args:
 
-`filepath (string)`
+`filepath: str`
 
 ## create
 Creates a blank file
@@ -24,9 +24,9 @@ Saves a python dict to filepath as JSON data
 
 Args:
 
-`data (dict)`
+`data: JData`
 
-`indent (int) = 4`
+`indent: int = 4`
 
 Returns:
 
@@ -50,13 +50,13 @@ Reads a JSON file.
 
 Args:
 
-`keys (StringList) = []`
+`keys: StringList = []`
 
-`safe_mode (bool) = True`
+`safe_mode: bool = True`
 
 Returns:
 
-`JSONData from file`
+`JData from file`
 
 ```py
 from jsave import JFile
@@ -121,7 +121,7 @@ print(b)
 Write data to file as bytes
 
 Args:
-`data (bytes)`
+`data: bytes`
 
 ```py
 from jsave import JFile
@@ -161,9 +161,9 @@ Update value at key for specified filepath.
 
 Args:
 
-`key (str)`
+`key: str`
 
-`value (object)`
+`value: object`
 
 ```py
 from jsave import JFile
@@ -217,7 +217,7 @@ Combine JSON files into 1 file.
 
 Args:
 
-`files (JFileList)`
+`files: JFileList`
 
 Lets begin with 2 sample json files
 
@@ -314,7 +314,7 @@ Combine JSON paths into 1 file.
 
 Args:
 
-`paths (StringList)`
+`paths: StringList`
 
 This works very exactly like [combine](#combine), check that out to see 1.json, 2.json and combine.json contents.
 ```py
