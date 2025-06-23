@@ -52,16 +52,19 @@ python -m jsave.cmd.json.read
 ```
 
 ```
-usage: read.py [-h] [--indent INDENT] file
+usage: read.py [-h] [-k KEY] [--indent INDENT] [--safe-mode | --no-safe-mode] file
 
 read data from a file
 
 positional arguments:
-  file             filename read the data from
+  file                  filename read the data from
 
-options:
-  -h, --help       show this help message and exit
-  --indent INDENT  indent to format the data with, use -1 for no formatting
+optional arguments:
+  -h, --help            show this help message and exit
+  -k KEY, --key KEY     add key to read from the file
+  --indent INDENT       indent to format the data with, use -1 for no formatting
+  --safe-mode, --no-safe-mode
+                        toggle safe mode on or off
 ```
 
 #### update
